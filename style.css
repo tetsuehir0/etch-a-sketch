@@ -9,9 +9,8 @@
     display: flex;
     flex: 0 0 25%;
 
-    border: 10px;
-    color: black;
-    border-radius: 12px;
+    border: 5px solid black;
+    border-radius: 1px;
 
     aspect-ratio: 1 / 1;
     box-sizing: border-box;

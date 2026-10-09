@@ -14,10 +14,10 @@ for (let i=0; i < total_squares; i++) {
     container.appendChild(square);
 };
 
-const all_squares = document.querySelectorAll("square");
+const all_squares = document.querySelectorAll(".grid-square");
 
 all_squares.forEach(square => {
-    square.addEventListener("click", () => {
-        square.style.color("blue");
+    square.addEventListener("mouseover", () => {
+        square.style.backgroundColor = "blue";
     });
 })
