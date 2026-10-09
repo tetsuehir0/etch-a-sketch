@@ -14,7 +14,11 @@ function create_grid(square_num) {
         square.style.maxWidth = `${width}`;
 
         square.addEventListener("mouseover", () => {
-            square.style.backgroundColor = "blue";
+            let counter = 0;
+            const r = Math.floor(Math.random() * 256);
+            const g = Math.floor(Math.random() * 256);
+            const b = Math.floor(Math.random() * 256);
+            square.style.backgroundColor = `rgb(${r},${g},${b})`;
         });
 
         grid_container.appendChild(square);
