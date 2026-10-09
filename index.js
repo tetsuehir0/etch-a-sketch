@@ -1,5 +1,5 @@
 let squares_per_side = 4;
-const grid_container = document.querySelector("#container");
+const grid_container = document.querySelector(".grid-container");
 const customise_grid = document.querySelector(".customise-grid");
 
 function create_grid(square_num) {
@@ -7,22 +7,18 @@ function create_grid(square_num) {
     let width = 100 / square_num;
 
     for (let i=0; i < total_squares; i++) {
-        square = document.createElement("div");
+        const square = document.createElement("div");
         square.classList.add("grid-square");
 
         square.style.flex = `0 0 ${width}%`;
+        square.style.maxWidth = `${width}`;
 
-        grid_container.appendChild(square);
-    };
-
-    let all_squares = document.querySelectorAll(".grid-square");
-
-    all_squares.forEach(square => {
         square.addEventListener("mouseover", () => {
             square.style.backgroundColor = "blue";
         });
-    });
 
+        grid_container.appendChild(square);
+    };
 };
 
 create_grid(squares_per_side);
@@ -30,9 +26,9 @@ create_grid(squares_per_side);
 customise_grid.addEventListener("click", () => {
     running = true;
     while (running) {
-        squares_per_side = Number(prompt("Please enter the number of squares per side for a new grid", 2));
+        squares_per_side = Number(prompt("Please enter the number of squares per side for a new grid (max 100)", 2));
         if (squares_per_side <= 100) {
-            grid_container.replaceChild();
+            grid_container.replaceChildren();
             create_grid(squares_per_side);
             running = false;
         } else {
